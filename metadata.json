@@ -1,0 +1,10 @@
+{
+  "name": "Momentum Productivity",
+  "description": "A high-energy, warm productivity system designed to help you maintain focus and build momentum through your daily tasks.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

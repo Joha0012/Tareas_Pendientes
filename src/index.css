@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ── Tema claro (por defecto) ────────────────────────────── */
+:root {
+  --color-primary: #b61722;
+  --color-primary-container: #da3437;
+  --color-on-primary: #ffffff;
+
+  --color-secondary: #9d4300;
+  --color-secondary-container: #fd761a;
+  --color-on-secondary-container: #5c2400;
+
+  --color-tertiary: #6e5e0d;
+  --color-tertiary-container: #bfab56;
+  --color-tertiary-fixed: #f9e287;
+
+  --color-background: #fbf8fc;
+  --color-on-background: #1b1b1e;
+  --color-surface: #ffffff;
+  --color-on-surface: #1b1b1e;
+  --color-on-surface-variant: #5b403e;
+  --color-surface-container: #f0edf1;
+  --color-surface-container-low: #f5f3f6;
+  --color-surface-container-high: #eae7eb;
+  --color-surface-container-highest: #e4e1e5;
+
+  --color-outline: #8f6f6d;
+  --color-outline-variant: #e4beba;
+
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.10);
+  --shadow-modal: 0 20px 60px rgba(0,0,0,0.18);
+}
+
+/* ── Tema oscuro ─────────────────────────────────────────── */
+html.dark {
+  --color-primary: #ff6b6b;
+  --color-primary-container: #c0392b;
+  --color-on-primary: #ffffff;
+
+  --color-secondary: #ffb347;
+  --color-secondary-container: #e07b20;
+  --color-on-secondary-container: #fff3e0;
+
+  --color-tertiary: #f9e287;
+  --color-tertiary-container: #5a4c00;
+  --color-tertiary-fixed: #3a3000;
+
+  --color-background: #121212;
+  --color-on-background: #e8e3e4;
+  --color-surface: #1e1e1e;
+  --color-on-surface: #e8e3e4;
+  --color-on-surface-variant: #b0a0a0;
+  --color-surface-container: #2a2a2a;
+  --color-surface-container-low: #252525;
+  --color-surface-container-high: #333333;
+  --color-surface-container-highest: #3d3d3d;
+
+  --color-outline: #6e5555;
+  --color-outline-variant: #3d2c2c;
+
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.5);
+  --shadow-modal: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+@theme {
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Hanken Grotesk", sans-serif;
+
+  --color-primary: var(--color-primary);
+  --color-primary-container: var(--color-primary-container);
+  --color-on-primary: var(--color-on-primary);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-container: var(--color-secondary-container);
+  --color-on-secondary-container: var(--color-on-secondary-container);
+  --color-tertiary: var(--color-tertiary);
+  --color-tertiary-container: var(--color-tertiary-container);
+  --color-tertiary-fixed: var(--color-tertiary-fixed);
+  --color-background: var(--color-background);
+  --color-on-background: var(--color-on-background);
+  --color-surface: var(--color-surface);
+  --color-on-surface: var(--color-on-surface);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+  --color-surface-container: var(--color-surface-container);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-surface-container-high: var(--color-surface-container-high);
+  --color-surface-container-highest: var(--color-surface-container-highest);
+  --color-outline: var(--color-outline);
+  --color-outline-variant: var(--color-outline-variant);
+
+  --spacing-xs: 0.4rem;
+  --spacing-sm: 0.8rem;
+  --spacing-md: 1.6rem;
+  --spacing-lg: 2.4rem;
+  --spacing-xl: 3.2rem;
+  --spacing-2xl: 4.8rem;
+  --spacing-gutter: 2.4rem;
+  --spacing-container-max: 120rem;
+}
+
+@layer base {
+  html {
+    font-size: 62.5%;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.6rem;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-outline-variant); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-outline); }
+}
+
+@layer components {
+
+  /* ── Botones ──────────────────────────────────────────── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    padding: 0.8rem 2.4rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    font-size: 1.5rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.18s, transform 0.12s, box-shadow 0.18s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+  .btn-primary:hover  { background-color: var(--color-primary-container); }
+  .btn-primary:active { transform: scale(0.96); }
+  .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+  /* ── Inputs ───────────────────────────────────────────── */
+  .input-field {
+    width: 100%;
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-outline-variant);
+    border-radius: 0.8rem;
+    padding: 0.9rem 1.4rem;
+    font-size: 1.5rem;
+    font-family: inherit;
+    color: var(--color-on-surface);
+    transition: border-color 0.18s, box-shadow 0.18s;
+    outline: none;
+  }
+  .input-field::placeholder { color: var(--color-outline); }
+  .input-field:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+  }
+  .input-field.error {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239,68,68,0.15);
+  }
+  textarea.input-field { resize: vertical; min-height: 9rem; }
+
+  /* ── Cards ────────────────────────────────────────────── */
+  .card {
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-outline-variant);
+    border-radius: 1.2rem;
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s, border-color 0.2s, background-color 0.3s;
+  }
+  .card:hover { box-shadow: var(--shadow-card-hover); }
+
+  /* ── Modal overlay ────────────────────────────────────── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.6rem;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .modal-panel {
+    position: relative;
+    width: 100%;
+    background-color: var(--color-surface);
+    border-radius: 1.6rem;
+    box-shadow: var(--shadow-modal);
+    border: 1.5px solid var(--color-outline-variant);
+    overflow: hidden;
+    transition: background-color 0.3s;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.6rem 2.4rem;
+    border-bottom: 1.5px solid var(--color-outline-variant);
+    background-color: var(--color-surface-container-low);
+  }
+
+  .modal-body {
+    padding: 2.4rem;
+  }
+
+  /* ── Typography ───────────────────────────────────────── */
+  .text-headline-lg { font-size: 3.2rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+  .text-headline-md { font-size: 2.4rem; font-weight: 600; line-height: 1.2; }
+  .text-headline-sm { font-size: 1.9rem; font-weight: 600; line-height: 1.3; }
+  .text-body-lg     { font-size: 1.6rem; font-weight: 400; line-height: 1.6; }
+  .text-label-md    { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+
+  /* ── Theme toggle switch ──────────────────────────────── */
+  .theme-toggle {
+    position: relative;
+    width: 5.4rem;
+    height: 2.8rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    transition: background-color 0.35s ease;
+    flex-shrink: 0;
+    outline: none;
+  }
+  .theme-toggle:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 30%, transparent);
+  }
+  .theme-toggle .toggle-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background-color: var(--color-surface-container-high);
+    border: 1.5px solid var(--color-outline-variant);
+    transition: background-color 0.35s, border-color 0.35s;
+  }
+  html.dark .theme-toggle .toggle-track {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+  .theme-toggle .toggle-thumb {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0.3rem;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+  html.dark .theme-toggle .toggle-thumb {
+    left: calc(100% - 2.4rem);
+  }
+}
